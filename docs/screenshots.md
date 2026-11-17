@@ -29,7 +29,8 @@ For each open issue, oldest first:
    ≥ 95%), puts each hidden link in whole, prints the **hidden part** and the
    full text, and sends nothing. Nothing beyond X's text means X's text is
    the whole post. It refuses a page that still says "Show more", a page for
-   another post, and anything Chrome blocked on the way out (`[BLOCKED…]`).
+   another post, anything Chrome blocked on the way out (`[BLOCKED…]`), and a
+   hidden link with punctuation stuck to its end (fill that one by hand).
 4. **Show her the hidden part**, and **send it** once she's OK'd it: the same
    command plus `--send`. Then step 6 below.
 5. Close the tab when done.

@@ -29,6 +29,7 @@ const pageFile = args.includes("--page") ? args[args.indexOf("--page") + 1] : nu
 const stop = (msg) => (console.error(msg), process.exit(1));
 if (!/^\d+$/.test(n ?? "")) stop("usage: node screenshot-handoff.mjs <issue number> [<image> | --page <file>] [--link <url>] [--send]");
 if (args.includes("--page") && (!pageFile || pageFile.startsWith("--"))) stop("--page takes the file holding page-text.js's JSON");
+if (given && /\.json$/i.test(given)) stop(`${given} looks like page-text.js's JSON: pass it with --page.`);
 if (pageFile && (given || link)) stop("--page reads the text and links off the page: leave out the image and --link");
 const image = pageFile ? null : given ? findImage(given) : newestScreenshot();
 console.log(pageFile ? `Page: ${pageFile}` : `Image: ${image}`);

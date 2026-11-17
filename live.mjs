@@ -193,6 +193,8 @@ export function readScreenshot(ocr, partial) {
  */
 export function readPage(page, partial) {
   if (page.problem) return { problem: page.problem };
+  const ok = (p) => typeof p === "string" || (typeof p?.shown === "string" && /^https?:\/\/\S+$/.test(p?.href ?? ""));
+  if (!Array.isArray(page.parts) || !page.parts.every(ok)) return { problem: "the file isn't page-text.js's JSON" };
   if (page.id !== partial.id) return { problem: `the page is a different post (${page.id})` };
   if (page.more) return { problem: "the page cuts the post off (\"Show more\")" };
   const shown = visible(partial);
@@ -200,12 +202,18 @@ export function readPage(page, partial) {
   const links = [];
   for (const p of page.parts) {
     if (typeof p === "string") flat = (flat + p).replace(/\s+/g, " ").replace(/^ /, "");
-    else links.push({ at: flat.length, ...p }), (flat += p.shown);
+    else {
+      const shown = p.shown.replace(/\s+/g, " ");
+      links.push({ at: flat.length, shown, href: p.href });
+      flat = (flat + shown).replace(/\s+/g, " ").replace(/^ /, "");
+    }
   }
   const cut = cutAt(flat, shown);
   if (cut.score < 0.95) return { problem: `the page's text doesn't match what X shows (${Math.round(cut.score * 100)}%)` };
   if (links.some((l) => l.at < cut.len && l.at + l.shown.length > cut.len)) return { problem: "a link sits right where X's text stops" };
   let rest = flat.slice(cut.len);
+  // A link must end at a space or the end: readHandoff takes everything up to a space as the address.
+  if (links.some((l) => l.at >= cut.len && /^\S/.test(flat.slice(l.at + l.shown.length)))) return { problem: "a hidden link runs straight into the next word or punctuation; check it by hand" };
   for (const l of links.filter((l) => l.at >= cut.len).reverse()) rest = rest.slice(0, l.at - cut.len) + l.href + rest.slice(l.at - cut.len + l.shown.length);
   rest = rest.trim();
   // The page shows the whole post: nothing beyond X's text means X's text is all of it.
