@@ -1,4 +1,4 @@
-# Filling a long post from a screenshot
+# Filling a long post from its page (or a screenshot)
 
 X's free services show only the first ~280 characters of a long post. When
 the bot meets one, it opens a GitHub issue here, labeled **`needs-screenshot`**,
@@ -7,7 +7,37 @@ holding what X shows. This is the walk-through for Claude on the owner's Mac.
 
 **Find them:** `gh issue list --repo itsbowsertime/pope-bsky --label needs-screenshot --state open`
 
-## The walk-through
+## The walk-through: read the page in Chrome
+
+The usual way since 2026-11-16. Claude reads the post off its page on x.com in
+the owner's own Chrome (Claude in Chrome, logged out of X: the whole post
+shows), so there's nothing to screenshot and no OCR. The 403 below was
+headless Chrome; her real Chrome is fine. Only read the page; never click,
+log in or type anything on X.
+
+For each open issue, oldest first:
+
+1. **Open the post** in a new tab of the Claude in Chrome group (the link in the
+   issue's title).
+2. **Read it:** run `page-text.js` (in this repo) as the page's JavaScript, the
+   whole file as it is. It finds the post itself (a reply loads under its
+   parent; it picks the one whose time line links to this post) and returns
+   JSON: the text, and each link's shortened and whole address (from the
+   link's `title`). Save that JSON to a file in the scratchpad.
+3. **Check it:** `node screenshot-handoff.mjs <issue> --page <file>`. It checks the
+   page's text the way the bot does (the start must match X's visible text at
+   ≥ 95%), puts each hidden link in whole, prints the **hidden part** and the
+   full text, and sends nothing. Nothing beyond X's text means X's text is
+   the whole post. It refuses a page that still says "Show more", a page for
+   another post, and anything Chrome blocked on the way out (`[BLOCKED…]`).
+4. **Show her the hidden part**, and **send it** once she's OK'd it: the same
+   command plus `--send`. Then step 6 below.
+5. Close the tab when done.
+
+If the page reader can't find the post (X changed its page: `page-text.js`
+explains what it looks for) or the extension won't connect, use a screenshot.
+
+## With a screenshot
 
 For each open issue, oldest first:
 

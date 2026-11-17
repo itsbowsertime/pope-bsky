@@ -138,6 +138,29 @@ Newest last. Each entry: what was decided, and why.
   checking. A "|" inside a word or doubled is left alone. The owner still
   reads the hidden part before `--send`.
 
+## 2026-11-16 — Reading the page instead of a screenshot
+
+- The owner asked whether the screenshot was needed at all. That day 12 issues
+  (#41, #44–54) were filled through Claude in Chrome on her own Chrome, logged
+  out of X, where the whole post shows. Screenshots went wrong four ways: the
+  extension disconnected once; a reply loads under its parent with the login
+  banner over its time line; a link wrapping onto a second line left "xi…" read
+  as text; small pictures misread #ApostolicJourney. Reading the page's text,
+  and each link's whole address from its `title`, had none of those problems.
+- So `page-text.js` reads the post off the page (the article whose time line
+  links to the post; its one `lang` element; emoji from their `alt`), and
+  `screenshot-handoff.mjs --page <file>` checks it with `readPage` in
+  `live.mjs`: links are matched by the shortened address X shows, and only
+  hidden links go in whole. Tested on #54 (a link) and #50 (a reply): the same
+  text as their screenshot handoffs, character for character.
+- The handoff script now also runs the bot's own `readHandoff` check before
+  sending, in both modes, so a refusal shows on the Mac rather than in a
+  comment half an hour later.
+- "Don't use an automated browser" was about headless Chrome (403). Her real
+  Chrome is fine; Claude only reads the page there. The screenshot route stays
+  as the fallback. The bot is unchanged: same marker, same ≥ 95% check,
+  posts still labeled `unchecked` until the Archive's copy compares.
+
 ## Ideas and open questions
 
 - Make the repo public (unlimited Actions minutes) — the owner's call.

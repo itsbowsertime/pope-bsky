@@ -15,10 +15,12 @@ holds every decision and why. Read both before changing anything.
 - **Native text posts, not screenshots.** Tried and dropped (X's embed cut long
   posts off with "Show more").
 - **Long posts she can't get free → a `needs-screenshot` GitHub issue** with
-  the tweet link as its title (2026-10-26, replacing Todoist). She screenshots
-  it on the Mac with Claude; `node screenshot-handoff.mjs <issue> <image>`
-  hands the text over (`docs/screenshots.md`). Don't invent other ways to
-  fill text, and the bot trusts only the repo owner's handoff comments.
+  the tweet link as its title (2026-10-26, replacing Todoist). On the Mac,
+  Claude reads the post off its page in her Chrome (`page-text.js`, approved
+  2026-11-16), or she screenshots it; `node screenshot-handoff.mjs <issue>
+  --page <file>` (or `<image>`) hands the text over (`docs/screenshots.md`).
+  Don't invent other ways to fill text, and the bot trusts only the repo
+  owner's handoff comments.
 - **Deleted by him → delete ours.** (2026-09-30: he deleted a thread with a
   typo and re-posted it; the deleted copy was removed.)
 - **Don't pay X, and don't log in to X.** Free public sources only.
@@ -58,7 +60,11 @@ holds every decision and why. Read both before changing anything.
 
 - **x.com answers an automated browser with 403** (headless Chrome, fresh
   profile, 2026-10-26), so the bot can't fetch long posts itself. Getting
-  past it means disguising the browser — don't.
+  past it means disguising the browser — don't. Her own Chrome through
+  Claude in Chrome is fine (2026-11-16): read the page only, never log in.
+- **X's page has no `data-testid` markers any more** (2026-11-16). `page-text.js`
+  finds the post by its time-line link and its text by the `lang` element;
+  if it can't find the post, X changed the page again: fix it or screenshot.
 
 - **The account's posts live on its own PDS**, not bsky.social: take the
   service endpoint from `createSession`'s `didDoc` for `listRecords`.
@@ -85,7 +91,8 @@ gh run list --workflow live.yml          # recent runs
 gh run view <id> --log | grep -v '##'    # a run's output
 node tweets-full.mjs post                # post any backfill tweet not yet on the account
 gh issue list --label needs-screenshot    # long posts waiting for a screenshot
-node screenshot-handoff.mjs <issue> <image> [--link <url>] [--send]   # docs/screenshots.md
+node screenshot-handoff.mjs <issue> --page <file> [--send]          # text read off the page in Chrome (page-text.js)
+node screenshot-handoff.mjs <issue> <image> [--link <url>] [--send]   # or from a screenshot; docs/screenshots.md
 ```
 
 Local runs need `BSKY_HANDLE`, `BSKY_APP_PASSWORD`, and for `live.mjs`

@@ -28,7 +28,8 @@ Everything here uses only free, public sources.
 | Script | Job | Status |
 |---|---|---|
 | `live.mjs` | New tweets, every 30 minutes (GitHub Actions, `.github/workflows/live.yml`, started by the Cloudflare Worker in `cloudflare/`) | **running** |
-| `screenshot-handoff.mjs` | The Mac side of a long post: a screenshot → its full text, as a comment on its issue | in use |
+| `screenshot-handoff.mjs` | The Mac side of a long post: the post's page (or a screenshot) → its full text, as a comment on its issue | in use |
+| `page-text.js` | Run in the post's tab in Chrome: its text and whole link addresses, as JSON for `screenshot-handoff.mjs --page` | in use |
 | `tweets-full.mjs` | The backfill: every tweet from 2025-05-14 to 2026-09-30, and the shared posting code (`shape`, `split`, `postTweet`) | done |
 | `manual-15.json` | The 15 long posts no free source had in full, transcribed from screenshots of X | done |
 | `mirror.mjs`, `screenshots.mjs`, `backfill.mjs`, `tweets-backfill.mjs`, `screenshots-backfill.mjs` | Earlier approaches (Vatican News stories; screenshot reposts; screenshot-style backfill) | retired, kept for reference |
@@ -43,8 +44,9 @@ Everything here uses only free, public sources.
 2. **Short tweets** (most of them) post at once, at the tweet's own time.
 3. **Long tweets** — X's free services show only the first ~280 characters. The
    job opens a GitHub issue here, labeled `needs-screenshot` and locked, titled
-   with the tweet's link, its body holding what X shows. The owner screenshots
-   the post on the Mac and `screenshot-handoff.mjs` reads it (tesseract OCR),
+   with the tweet's link, its body holding what X shows. On the Mac, Claude
+   reads the post off its page in the owner's Chrome (`page-text.js`), or
+   from a screenshot (tesseract OCR); `screenshot-handoff.mjs` checks it,
    shows the hidden part, and comments the full text on the issue
    (walk-through: [docs/screenshots.md](docs/screenshots.md)). The next run
    posts it and closes the issue.
