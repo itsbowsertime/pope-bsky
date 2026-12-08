@@ -31,9 +31,11 @@ holds every decision and why. Read both before changing anything.
 
 **Next:** Claude's tasks are in Todoist › Claude › PopeBot (🤖). None open.
 **Waiting on the owner:** in Todoist, Inbox tasks labelled @popebot.
-**Updated:** 2026-11-16
+**Updated:** 2026-12-07
 
-- **Live job running since 2026-10-03**, every 30 min (`live.yml`), **started by a Cloudflare Worker** (`cloudflare/`, the owner's Cloudflare account) because GitHub's schedule dropped most runs. Its `GH_TOKEN` is the fine-grained token `pope-bsky-clock` (this repo only, Actions r/w, no expiry); when runs stop, check that first.
+- **Retired 2026-12-07 (owner's decision).** `live.yml` disabled, the Cloudflare Worker `pope-bsky-clock` deleted (redeploy from `cloudflare/` to revive), the `BSKY_APP_PASSWORD` secret deleted, the 6 open screenshot issues closed unposted, the Bluesky account deactivated (reversible), and the repo archived. To revive: unarchive, new app password into the secret, re-enable `live.yml`, `cd cloudflare && npx wrangler deploy` with a new `GH_TOKEN`, reactivate the account.
+
+- *(Until 12/7)* **Live job running since 2026-10-03**, every 30 min (`live.yml`), **started by a Cloudflare Worker** (`cloudflare/`, the owner's Cloudflare account) because GitHub's schedule dropped most runs. Its `GH_TOKEN` is the fine-grained token `pope-bsky-clock` (this repo only, Actions r/w, no expiry); when runs stop, check that first.
 - **Public since 2026-10-11**, so Actions minutes are free. The history was
   rewritten before publishing to drop the owner's name and local paths; the
   pre-rewrite repo is the private `pope-bsky-old` (workflow disabled), and the

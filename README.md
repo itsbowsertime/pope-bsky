@@ -1,5 +1,7 @@
 # pope-bsky
 
+> **Retired in December 2026.** The bot no longer posts and the Bluesky account is deactivated. The code and docs stay here for reference; this repo is archived.
+
 An unofficial, automated Bluesky account — **[@popeleo-bot.bsky.social](https://bsky.app/profile/popeleo-bot.bsky.social)**,
 "Pope Leo XIV on X (unofficial)" — that re-posts Pope Leo XIV's posts from
 @Pontifex on X as native Bluesky posts. Not affiliated with the Holy See.
